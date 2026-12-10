@@ -160,6 +160,59 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 .loading{padding:80px 0;text-align:center;color:var(--ink-3)}
 
+/* acceso por código */
+.gate{min-height:62vh;display:grid;place-items:center;padding-block:48px}
+.gate-card{width:100%;max-width:420px;background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--blue-core);border-radius:14px;padding:32px 28px;display:flex;flex-direction:column;gap:14px}
+.gate-card h1{font-size:26px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.gate-card p{margin:0;color:var(--ink-2);font-size:14px}
+.gate-card label{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.gate-card input[type=text]{font:inherit;font-size:20px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);background:var(--bg);border:1.5px solid var(--line-2);border-radius:8px;padding:12px 14px;width:100%}
+.gate-card input[type=text]:focus{outline:none;border-color:var(--blue-core);box-shadow:0 0 0 3px var(--blue-pale)}
+.gate-card .remember{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);text-transform:none;letter-spacing:0;font-weight:400}
+.gate-card button{font:inherit;font-weight:600;font-size:15px;color:#FFFFFF;background:var(--blue-core);border:none;border-radius:8px;padding:12px 16px;cursor:pointer}
+.gate-card button:disabled{opacity:.6;cursor:wait}
+.gate-card button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.gate-err{font-size:13px;color:#C2334A;min-height:1.2em;margin:0}
+.gate-help{font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:12px}
+.logout{font:inherit;font-size:11px;color:var(--ink-3);background:none;border:1px solid var(--line-2);border-radius:20px;padding:3px 10px;cursor:pointer;margin-top:4px}
+/* tarjetas y cronograma clicables */
+.card{cursor:pointer;transition:box-shadow .15s ease,transform .15s ease}
+.card:hover{box-shadow:0 6px 20px rgba(26,58,92,.10)}
+.card:focus-visible{outline:2px solid var(--blue-core);outline-offset:3px}
+.card .kv dd{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{font-size:12px;font-weight:600;color:var(--blue)}
+.g-name{cursor:pointer}
+.g-name:hover{color:var(--blue-core)}
+.g-name:focus-visible{outline:2px solid var(--blue-core);outline-offset:-2px}
+/* pop-up de frente */
+dialog.fx{border:none;padding:0;border-radius:16px;width:min(640px,calc(100vw - 32px));max-height:calc(100vh - 48px);background:var(--surface);color:var(--ink);box-shadow:0 24px 60px rgba(10,21,32,.28)}
+dialog.fx::backdrop{background:rgba(10,21,32,.45)}
+.fx-in{display:flex;flex-direction:column;max-height:calc(100vh - 48px)}
+.fx-head{padding:24px 26px 18px;border-top:5px solid var(--st,var(--blue-core));border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
+.fx-head h2{font-family:var(--serif);font-weight:400;font-size:26px;line-height:1.15;margin-top:8px}
+.fx-x{font:inherit;font-size:22px;line-height:1;color:var(--ink-3);background:none;border:none;cursor:pointer;padding:4px 8px;border-radius:6px}
+.fx-x:hover{background:var(--surface-2);color:var(--ink)}
+.fx-x:focus-visible{outline:2px solid var(--blue-core)}
+.fx-body{padding:20px 26px 26px;overflow-y:auto;display:flex;flex-direction:column;gap:18px}
+.fx-weeks{display:grid;gap:6px}
+.fx-weeks .row{display:grid;grid-template-columns:74px repeat(13,minmax(0,1fr));gap:3px;align-items:center;font-size:11px;color:var(--ink-3)}
+.fx-weeks .row i{height:10px;border-radius:2px;background:var(--surface-2)}
+.fx-weeks .row i.on{background:var(--st,var(--blue-core))}
+.fx-weeks .row i.pl{background:transparent;border:1.5px dashed var(--line-2)}
+.fx-weeks .row i.now{box-shadow:0 0 0 2px var(--gold-core)}
+.fx-weeks .wl{font-size:12px;color:var(--ink-2)}
+.fx-sec h3{font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.fx-sec p{margin:0;font-size:15px;line-height:1.65;color:var(--ink);white-space:pre-line}
+.fx-ask{background:var(--gold-pale);border:1px solid var(--gold-line);border-left:4px solid var(--gold-core);border-radius:0 12px 12px 0;padding:14px 16px}
+.fx-ask h3{color:var(--gold)}
+.fx-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.fx-stats div{background:var(--surface);padding:12px 14px}
+.fx-stats b{display:block;font-size:22px;font-weight:800;line-height:1.2}
+.fx-stats span{font-size:12px;color:var(--ink-2)}
+.fx-doc{align-self:flex-start;font-weight:600;font-size:14px;color:#FFFFFF;background:var(--blue-core);border-radius:8px;padding:10px 16px;text-decoration:none}
+.fx-foot{font-size:12px;color:var(--ink-3);border-top:1px solid var(--line);padding-top:14px}
+@media (max-width:560px){.fx-stats{grid-template-columns:1fr}.fx-head{padding:20px 18px 14px}.fx-body{padding:16px 18px 22px}.fx-weeks .row{grid-template-columns:60px repeat(13,minmax(0,1fr))}}
+
 @media (max-width:820px){
   .hero .wrap{grid-template-columns:1fr;gap:24px;padding-block:32px 20px}
   .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -190,13 +243,16 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 
 <main id="app"><div class="loading">Cargando el avance de la cuenta…</div></main>
 
+<dialog class="fx" id="fx" aria-labelledby="fx-title"><div class="fx-in" id="fx-in"></div></dialog>
+
 <footer><div class="wrap"><span id="foot-contact"></span><span>UPTURN co. · We Comply. We Care. We Grow.</span></div></footer>
 
 <script>
 // ─────────────────────────────────────────────────────────────
 // CONFIGURACIÓN — pega aquí la URL del Web App "Portal Clientes".
-// El token NO va aquí: llega en el enlace que se comparte con el cliente
-// (portal_hc.html?k=TOKEN). Sin token o sin URL, el portal muestra la vista de ejemplo.
+// El código de acceso NO va aquí: el cliente lo escribe en la pantalla de entrada y el
+// Apps Script lo valida. Sin código correcto el Sheet no envía ningún dato.
+// Sin URL (vista previa), el portal muestra la vista de ejemplo.
 // ─────────────────────────────────────────────────────────────
 const API_URL = 'https://script.google.com/macros/s/AKfycbwtrW3ppCXg0L3vziect60ssf0Oyz3B7kKfaewC4y7swFnuZ0yLBQfb60DhnZI49LfmjA/exec';
 const DEMO = null;
@@ -228,7 +284,7 @@ function render(data){
   const c=data.config, total=+c.semanas||13;
   const today=new Date(); today.setHours(0,0,0,0);
   const cur=Math.min(total,Math.max(1,weekOf(c.inicio_fase,today)));
-  const F=data.frentes;
+  const F=data.frentes; window.__F=F; window.__CUR=cur; window.__TOTAL=total; window.__C=c;
   const done=F.filter(f=>f.estado==='Completado').length;
   const planned=F.filter(f=>f.estado!=='Continuo').length;
   const running=F.filter(f=>f.estado==='En curso'||f.estado==='Reprogramado').length;
@@ -253,7 +309,7 @@ function render(data){
     const p=range(f.semanas_plan,cur,total), r=range(f.semanas_real,cur,total);
     let cells='';
     for(let w=1;w<=total;w++) cells+=`<div class="g-cell${w===cur?' cur':''}" style="grid-row:${i+3};grid-column:${w+1}"></div>`;
-    return `<div class="g-name" style="grid-row:${i+3};grid-column:1"><span class="dot" style="background:${st.bar}"></span>${esc(f.frente)}</div>${cells}`;
+    return `<div class="g-name" data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog" title="Ver detalle del frente" style="grid-row:${i+3};grid-column:1"><span class="dot" style="background:${st.bar}"></span>${esc(f.frente)}</div>${cells}`;
   }).join('');
 
   const kpiAskLabel=asks.length===1?'decisión pendiente de su lado':'decisiones pendientes de su lado';
@@ -314,7 +370,7 @@ function render(data){
         <button type="button" id="flt-ok" data-f="ok" aria-pressed="false">Completados</button>
       </div>
     </div>
-    <div class="grid" id="cards">${F.map(card).join('')}</div>
+    <div class="grid" id="cards">${F.map((f,i)=>card(f,i)).join('')}</div>
   </div></section>
 
   ${F.some(f=>f.cambio_plan)?`<section><div class="wrap">
@@ -325,6 +381,7 @@ function render(data){
   document.getElementById('app').innerHTML=html;
   drawBars(F,cur,total);
   bindFilters();
+  bindDetail();
 }
 
 function titleHtml(t){ // la última palabra va en serif de acento (patrón mixto de marca)
@@ -332,7 +389,7 @@ function titleHtml(t){ // la última palabra va en serif de acento (patrón mixt
   return i<0?`<span class="serif">${s}</span>`:`${s.slice(0,i)} <span class="serif">${s.slice(i+1)}</span>`;
 }
 
-function card(f){
+function card(f,i){
   const st=STATUS[f.estado]||STATUS['Por iniciar'];
   const total=13; const r=range(f.semanas_real,99,total), p=range(f.semanas_plan,99,total);
   const rows=[];
@@ -346,7 +403,8 @@ function card(f){
   if(f.ultima) meta.push(`<span>Última actividad: <b>${esc(fmtDate(f.ultima))}</b></span>`);
   if(f.evidencia_url && /^https:\/\//.test(f.evidencia_url)) meta.push(`<a href="${esc(f.evidencia_url)}" target="_blank" rel="noopener">Ver documento</a>`);
   const grp=f.estado==='Completado'?'ok':(f.estado==='Esperando al cliente'?'ask':(f.estado==='En curso'||f.estado==='Reprogramado'?'run':'other'));
-  return `<article class="card" data-g="${grp}" style="--st:${st.bar}">
+  meta.push(`<span class="more" aria-hidden="true">Ver detalle →</span>`);
+  return `<article class="card" data-g="${grp}" data-i="${i}" role="button" tabindex="0" aria-haspopup="dialog" aria-label="${esc(f.frente)}: ver detalle" style="--st:${st.bar}">
     <div class="card-top"><div><h3>${esc(f.frente)}</h3><div class="wk">Plan ${weeksLabel(p)||'—'}</div></div>
     <span class="pill ${st.cls}">${esc(LABEL[f.estado]||f.estado)}</span></div>
     ${rows.length?`<dl class="kv">${rows.map(([k,v,c])=>`<div><dt>${k}</dt><dd class="${c}">${v}</dd></div>`).join('')}</dl>`:''}
@@ -382,22 +440,125 @@ function bindFilters(){
   }));
 }
 
-async function boot(){
-  let k=null; try{k=new URLSearchParams(location.search).get('k');}catch(e){}
-  if(API_URL && k){
+// ── Detalle de un frente (pop-up) ─────────────────────────────
+function bindDetail(){
+  const open=e=>{const el=e.target.closest('[data-i]'); if(!el) return; if(e.target.closest('a')) return; openFrente(+el.dataset.i, el);};
+  const key=e=>{if(e.key==='Enter'||e.key===' '){const el=e.target.closest('[data-i]'); if(el){e.preventDefault(); openFrente(+el.dataset.i, el);}}};
+  ['cards','gantt'].forEach(id=>{const n=document.getElementById(id); if(n){n.addEventListener('click',open); n.addEventListener('keydown',key);}});
+}
+let __lastFocus=null;
+function openFrente(i, from){
+  const f=(window.__F||[])[i]; if(!f) return;
+  const cur=window.__CUR, total=window.__TOTAL, c=window.__C||{};
+  const st=STATUS[f.estado]||STATUS['Por iniciar'];
+  const p=range(f.semanas_plan,cur,total), r=range(f.semanas_real,cur,total);
+  const wk=(rg,cls)=>Array.from({length:total},(_,k)=>{const w=k+1;const on=rg&&w>=rg[0]&&w<=rg[1];return `<i class="${on?cls:''}${w===cur?' now':''}"></i>`;}).join('');
+  const sec=(t,v)=>v?`<div class="fx-sec"><h3>${t}</h3><p>${esc(v)}</p></div>`:'';
+  const ses=+f.sesiones||0, sop=+f.entregables||0;
+  const html=`
+    <div class="fx-head" style="--st:${st.bar}">
+      <div><span class="pill ${st.cls}">${esc(LABEL[f.estado]||f.estado)}</span><h2 id="fx-title">${esc(f.frente)}</h2></div>
+      <button type="button" class="fx-x" id="fx-close" aria-label="Cerrar">×</button>
+    </div>
+    <div class="fx-body">
+      <div class="fx-weeks" style="--st:${st.bar}" aria-label="Planeado ${weeksLabel(p)||'sin fecha'}, real ${weeksLabel(r)||'sin iniciar'}">
+        <div class="row"><span>Planeado</span>${wk(p,'pl')}</div>
+        <div class="row"><span>Real</span>${wk(r,'on')}</div>
+        <div class="wl">Planeado: <b>${weeksLabel(p)||'sin fecha'}</b> · Real: <b>${weeksLabel(r)||'aún no inicia'}</b> · Hoy: semana ${cur}</div>
+      </div>
+      ${f.pendiente_cliente?`<div class="fx-sec fx-ask"><h3>Lo que necesitamos de ustedes</h3><p>${esc(f.pendiente_cliente)}</p></div>`:''}
+      ${sec('Lo logrado',f.logro)}
+      ${sec('Próximo paso',f.proximo_paso)}
+      ${sec('Cambio al plan',f.cambio_plan)}
+      ${sec('Indicador',f.indicador)}
+      <div class="fx-stats">
+        <div><b class="num">${ses}</b><span>${ses===1?'sesión':'sesiones'} con su equipo</span></div>
+        <div><b class="num">${sop}</b><span>${sop===1?'acción':'acciones'} de soporte</span></div>
+        <div><b>${f.ultima?esc(fmtDate(f.ultima)):'—'}</b><span>última actividad</span></div>
+      </div>
+      ${f.evidencia_url&&/^https:\/\//.test(f.evidencia_url)?`<a class="fx-doc" href="${esc(f.evidencia_url)}" target="_blank" rel="noopener">Ver documento del frente</a>`:''}
+      ${c.contacto?`<div class="fx-foot">¿Preguntas sobre este frente? ${esc(c.contacto)}</div>`:''}
+    </div>`;
+  const dlg=document.getElementById('fx');
+  document.getElementById('fx-in').innerHTML=html;
+  __lastFocus=from||document.activeElement;
+  document.getElementById('fx-close').addEventListener('click',()=>dlg.close());
+  if(typeof dlg.showModal==='function'){ if(!dlg.open) dlg.showModal(); } else { dlg.setAttribute('open',''); }
+  document.getElementById('fx-close').focus();
+}
+(function(){
+  const dlg=document.getElementById('fx'); if(!dlg) return;
+  dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); }); // clic fuera del recuadro
+  dlg.addEventListener('close',()=>{ if(__lastFocus&&__lastFocus.focus) __lastFocus.focus(); });
+})();
+
+// ── Acceso por código ────────────────────────────────────────
+const CODE_KEY='upturn_portal_hc_code';
+function getStoredCode(){ try{return sessionStorage.getItem(CODE_KEY)||localStorage.getItem(CODE_KEY);}catch(e){return null;} }
+function storeCode(code,remember){ try{ sessionStorage.setItem(CODE_KEY,code); if(remember) localStorage.setItem(CODE_KEY,code); }catch(e){} }
+function clearCode(){ try{ sessionStorage.removeItem(CODE_KEY); localStorage.removeItem(CODE_KEY);}catch(e){} }
+
+async function fetchWithCode(code){
+  const res=await fetch(`${API_URL}?k=${encodeURIComponent(code)}`);
+  return res.json();
+}
+
+function showGate(msg){
+  document.getElementById('stamp').innerHTML='';
+  document.getElementById('app').innerHTML=`
+  <div class="wrap"><div class="gate">
+    <form class="gate-card" id="gate" novalidate>
+      <div class="eyebrow">Acceso privado</div>
+      <h1>Portal de avance</h1>
+      <p>Para proteger la información de su empresa, escriba el código de acceso que le compartió su consultora de UPTURN.</p>
+      <label for="gate-code">Código de acceso</label>
+      <input type="text" id="gate-code" name="code" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="HC-XXXX-XXXX" required>
+      <label class="remember" for="gate-remember"><input type="checkbox" id="gate-remember"> Recordar en este dispositivo</label>
+      <button type="submit" id="gate-btn">Ver el avance</button>
+      <p class="gate-err" id="gate-err" role="alert">${msg?esc(msg):''}</p>
+      <div class="gate-help">¿No tiene el código? Pídalo a su consultora líder de UPTURN.</div>
+    </form>
+  </div></div>`;
+  const form=document.getElementById('gate'), input=document.getElementById('gate-code'), btn=document.getElementById('gate-btn'), err=document.getElementById('gate-err');
+  input.focus();
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const code=input.value.trim();
+    if(!code){err.textContent='Escriba el código de acceso.'; input.focus(); return;}
+    btn.disabled=true; btn.textContent='Verificando…'; err.textContent='';
     try{
-      const res=await fetch(`${API_URL}?k=${encodeURIComponent(k)}`);
-      const data=await res.json();
-      if(data && data.ok){render(data);return;}
-      document.getElementById('app').innerHTML='<div class="loading">Este enlace no es válido o expiró. Pide el enlace actualizado a tu consultora de UPTURN.</div>';
-      return;
+      const data=await fetchWithCode(code);
+      if(data&&data.ok){ storeCode(code,document.getElementById('gate-remember').checked); render(data); addLogout(); return; }
+      err.textContent = data&&data.error==='locked'
+        ? 'Demasiados intentos fallidos. Espere 15 minutos e intente de nuevo.'
+        : 'El código no es correcto. Revíselo e intente de nuevo.';
+    }catch(ex){ err.textContent='No pudimos verificar el código en este momento. Intente de nuevo en unos minutos.'; }
+    btn.disabled=false; btn.textContent='Ver el avance'; input.select();
+  });
+}
+
+function addLogout(){
+  const s=document.getElementById('stamp'); if(!s||document.getElementById('logout')) return;
+  s.insertAdjacentHTML('beforeend','<br><button type="button" class="logout" id="logout">Salir</button>');
+  document.getElementById('logout').addEventListener('click',()=>{clearCode(); showGate();});
+}
+
+async function boot(){
+  if(!API_URL){ if(DEMO){render(DEMO);return;} showGate(); return; }
+  // Enlaces viejos con ?k= ya no dan acceso: se limpia la URL y se pide el código.
+  try{ if(location.search) history.replaceState(null,'',location.pathname); }catch(e){}
+  const saved=getStoredCode();
+  if(saved){
+    try{
+      const data=await fetchWithCode(saved);
+      if(data&&data.ok){ render(data); addLogout(); return; }
+      clearCode();
     }catch(e){
-      document.getElementById('app').innerHTML='<div class="loading">No pudimos cargar el avance en este momento. Intenta de nuevo en unos minutos.</div>';
+      document.getElementById('app').innerHTML='<div class="loading">No pudimos cargar el avance en este momento. Intente de nuevo en unos minutos.</div>';
       return;
     }
   }
-  if(DEMO){render(DEMO);return;}
-  document.getElementById('app').innerHTML='<div class="loading">Para ver el avance de tu cuenta abre el enlace personal que te compartió tu consultora de UPTURN.</div>';
+  showGate();
 }
 boot();
 </script>
