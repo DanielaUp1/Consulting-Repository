@@ -17,7 +17,7 @@
   --white:      #F4F6FA;
   --white-dim:  rgba(244,246,250,0.05);
   --white-mid:  rgba(244,246,250,0.10);
-  --white-soft: rgba(244,246,250,0.50);
+  --white-soft: rgba(244,246,250,0.62);
   --essential:  #2E6DFF;
   --empower:    #FAB727;
   --complete:   #4ECDC4;
@@ -88,7 +88,7 @@ body { background:var(--navy); color:var(--white); font-family:'Poppins',sans-se
 .form-row-2 { grid-template-columns: 1fr 1fr; }
 .form-row-4 { grid-template-columns: 1fr 1fr 1fr 1fr; }
 .field { display: flex; flex-direction: column; gap: 6px; }
-.field-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white-soft); }
+.field-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--white-soft); }
 .field-label .req { color: var(--blue); margin-left: 2px; }
 select, input[type="text"], input[type="number"], input[type="date"], textarea {
   background: var(--input-bg); border: 1px solid var(--border); border-radius: 8px;
@@ -115,10 +115,30 @@ input[type="date"]::-webkit-datetime-edit-day-field:focus,
 input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46,109,255,0.25); border-radius: 3px; }
 /* ── ACTIVITY PILLS ── */
 .activity-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-.activity-pill { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: center; font-size: 10px; font-weight: 600; color: var(--white-soft); transition: all 0.15s; background: var(--input-bg); letter-spacing: 0.04em; line-height: 1.3; }
+.activity-pill { border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; text-align: center; font-size: 11px; font-weight: 600; color: var(--white-soft); transition: all 0.15s; background: var(--input-bg); letter-spacing: 0.04em; line-height: 1.3; }
 .activity-pill:hover { border-color: var(--blue-tint); color: var(--white); background: rgba(46,109,255,0.08); }
 .activity-pill.selected { background: rgba(46,109,255,0.15); border-color: var(--blue); color: var(--blue-tint); }
 .activity-pill .pill-icon { display: block; font-size: 16px; margin-bottom: 4px; }
+/* ── DETALLE POR ACTIVIDAD (varias actividades en un registro + temas) ── */
+.act-card { border: 1px solid var(--border); border-radius: 8px; padding: 12px 14px; margin-top: 10px; background: var(--input-bg); }
+.act-card.field-missing select { outline: 2px solid var(--red); outline-offset: 2px; }
+.topic-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.topic-chip { border: 1px solid var(--border); border-radius: 999px; padding: 7px 12px; cursor: pointer; font-size: 11px; line-height: 1.3; color: var(--white-soft); transition: all 0.15s; }
+.topic-chip:hover { border-color: var(--blue-tint); color: var(--white); }
+.topic-chip.selected { background: rgba(46,109,255,0.15); border-color: var(--blue); color: var(--blue-tint); font-weight: 600; }
+/* ── Guía de pasos, resumen, foco y navegación ── */
+.act-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.act-name { font-size: 12px; font-weight: 700; color: var(--white); }
+.topic-toggle { background: none; border: none; color: var(--blue-tint); font-family: 'Poppins',sans-serif; font-size: 11px; cursor: pointer; padding: 8px 0 0; text-align: left; }
+.topic-toggle:hover { color: var(--white); }
+.topic-summary { font-size: 10px; color: var(--white-soft); margin-top: 6px; line-height: 1.5; }
+.act-hint { border: 1px dashed var(--border); border-radius: 8px; padding: 18px; text-align: center; font-size: 12px; color: var(--white-soft); margin-bottom: 16px; }
+.summary-bar { margin-top: 20px; padding: 12px 14px; border: 1px dashed rgba(46,109,255,0.55); border-radius: 8px; background: rgba(46,109,255,0.08); font-size: 12px; line-height: 1.5; color: var(--white); }
+.activity-pill:focus-visible, .topic-chip:focus-visible, .chip:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.filter-bar { position: sticky; top: 56px; z-index: 90; background: var(--navy); padding: 10px 0; margin-bottom: 14px; }
+.eyebrow { scroll-margin-top: 130px; }
+.nav-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
+.work-badge { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 12px; font-weight: 600; background: var(--input-bg); color: var(--white-soft); }
 /* ── SUBMIT ── */
 .submit-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
 .submit-btn { background: var(--blue); color: var(--white); border: none; border-radius: 8px; padding: 12px 32px; font-family: 'Poppins',sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
@@ -218,6 +238,8 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
   .activity-grid { grid-template-columns: repeat(2, 1fr) !important; }
   .activity-pill { padding: 10px; font-size: 11px; display:flex; align-items:center; gap:8px; text-align:left; }
   .activity-pill .pill-icon { display:inline; margin:0; font-size:15px; }
+  .chip, .topic-chip { padding: 9px 14px; }
+  .filter-bar { position: static; }
   .submit-row { flex-wrap: wrap; gap: 12px; }
   .submit-btn { width: 100%; justify-content: center; padding: 14px; }
   textarea#f-notes { min-height: 110px; padding-bottom: 40px; font-size: 16px; }
@@ -289,8 +311,14 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
         </select>
       </div>
       <div class="field">
-        <div class="field-label">Cliente <span class="req">*</span><span class="tier-badge" id="client-tier-badge"></span></div>
-        <select id="f-client">
+        <div class="field-label">¿Para quién fue el trabajo? <span class="req">*</span><span class="tier-badge" id="client-tier-badge"></span></div>
+        <div class="chips" style="margin:0 0 6px" id="work-type">
+          <button type="button" class="chip on" data-type="client" onclick="setWorkType('client')">Un cliente</button>
+          <button type="button" class="chip" data-type="internal" onclick="setWorkType('internal')">Trabajo interno UP</button>
+        </div>
+        <input type="text" id="f-client-search" list="client-list" placeholder="Escribe o elige un cliente" autocomplete="off">
+        <datalist id="client-list"></datalist>
+        <select id="f-client" style="display:none" tabindex="-1" aria-hidden="true">
           <option value="">— selecciona —</option>
           <optgroup label="⬡ Interno">
             <option>UPTURN</option>
@@ -307,7 +335,8 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
         </select>
       </div>
     </div>
-    <div class="eyebrow" style="margin-top:20px">2 · Tipo de actividad <span style="color:var(--white-soft);text-transform:none;letter-spacing:0;font-weight:400;font-size:9px">— selecciona una *</span></div>
+    <div class="eyebrow" style="margin-top:20px">2 · Tipo de actividad <span style="color:var(--white-soft);text-transform:none;letter-spacing:0;font-weight:400;font-size:9px">— una o varias del mismo día *</span></div>
+    <div class="act-hint" id="act-hint">Elige primero para quién fue el trabajo (un cliente o trabajo interno UP) y verás las actividades que corresponden.</div>
     <div id="grp-client-h" style="font-size:9px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--blue-tint);margin-bottom:8px;">Actividades · Cliente</div>
     <div class="activity-grid" id="activity-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:20px;">
       <div class="activity-pill" data-activity="Preparación de sesión en vivo" onclick="selectActivity(this)"><span class="pill-icon">📋</span>Preparación de sesión en vivo</div>
@@ -348,8 +377,22 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
       <div class="activity-pill" data-activity="Creación y desarrollo de documentos" onclick="selectActivity(this)"><span class="pill-icon">📄</span>Creación y desarrollo de documentos</div>
       <div class="activity-pill" data-activity="Trabajo administrativo" onclick="selectActivity(this)"><span class="pill-icon">🗂️</span>Trabajo administrativo</div>
     </div>
+    <div id="activity-detail"></div>
     <div class="eyebrow" style="margin-top:20px">3 · Detalle</div>
     <div class="form-row form-row-4">
+      <div class="field">
+        <div class="field-label">Fecha <span class="req">*</span></div>
+        <input type="date" id="f-date">
+        <div class="chips"><button type="button" class="chip" data-off="0" onclick="setDayOffset(0)">Hoy</button><button type="button" class="chip" data-off="1" onclick="setDayOffset(1)">Ayer</button><button type="button" class="chip" data-off="2" onclick="setDayOffset(2)">Anteayer</button></div>
+      </div>
+      <div class="field">
+        <div class="field-label">Duración <span class="req">*</span></div>
+        <select id="f-hours">
+          <option value="">— selecciona —</option>
+        </select>
+        <div id="hours-total" style="display:none;font-size:11px;font-weight:600;color:var(--blue-tint);padding:10px 0"></div>
+        <div class="chips" id="hour-chips"><button type="button" class="chip" data-h="0.5">30 min</button><button type="button" class="chip" data-h="1">1 h</button><button type="button" class="chip" data-h="1.5">1½ h</button><button type="button" class="chip" data-h="2">2 h</button></div>
+      </div>
       <div class="field">
         <div class="field-label" id="paso-label">Paso UPway™ <span style="text-transform:none;font-weight:400;letter-spacing:0">(opcional)</span></div>
         <select id="f-paso">
@@ -362,20 +405,9 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
         </select>
       </div>
       <div class="field">
-        <div class="field-label">Fecha <span class="req">*</span></div>
-        <input type="date" id="f-date">
-        <div class="chips"><button type="button" class="chip" onclick="setDayOffset(0)">Hoy</button><button type="button" class="chip" onclick="setDayOffset(1)">Ayer</button><button type="button" class="chip" onclick="setDayOffset(2)">Anteayer</button></div>
-      </div>
-      <div class="field">
-        <div class="field-label">Duración <span class="req">*</span></div>
-        <select id="f-hours">
-          <option value="">— selecciona —</option>
-        </select>
-        <div class="chips" id="hour-chips"><button type="button" class="chip" data-h="0.5">30 min</button><button type="button" class="chip" data-h="1">1 h</button><button type="button" class="chip" data-h="1.5">1½ h</button><button type="button" class="chip" data-h="2">2 h</button></div>
-      </div>
-      <div class="field">
-        <div class="field-label">¿Facturada al cliente?</div>
-        <select id="f-billed">
+        <div class="field-label">Tipo de trabajo</div>
+        <div id="work-badge" class="work-badge">Se define según el cliente</div>
+        <select id="f-billed" style="display:none" tabindex="-1" aria-hidden="true">
           <option value="no">No — trabajo interno</option>
           <option value="si">Sí — tiempo en vivo</option>
         </select>
@@ -389,10 +421,11 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
       </div>
       <div class="dictate-hint" id="dictate-hint" style="display:none">Para dictar, toca el micrófono de tu teclado.</div>
     </div>
+    <div class="summary-bar" id="summary-bar" style="display:none" aria-live="polite"></div>
     <div class="submit-row">
       <button class="clear-btn" onclick="clearForm()">Limpiar</button>
       <div style="display:flex;gap:12px;align-items:center">
-        <span id="form-error" style="font-size:10px;color:var(--red);display:none">Completa los campos requeridos *</span>
+        <span id="form-error" role="alert" style="font-size:10px;color:var(--red);display:none">Completa los campos requeridos *</span>
         <button class="submit-btn" id="submit-btn" onclick="submitLog()">
           <span id="submit-text">Registrar actividad →</span>
           <span class="spinner" id="submit-spinner"></span>
@@ -424,10 +457,21 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
       <span>hasta</span>
       <input type="date" id="dash-filter-to" onchange="renderDashboard()">
     </div>
+    <div class="chips" style="margin-top:0" id="preset-chips">
+      <button type="button" class="chip" data-preset="month" onclick="setPreset('month')">Este mes</button>
+      <button type="button" class="chip" data-preset="prev" onclick="setPreset('prev')">Mes anterior</button>
+      <button type="button" class="chip" data-preset="30" onclick="setPreset('30')">Últimos 30 días</button>
+    </div>
+    <span class="nav-sep"></span>
+    <div class="chips" style="margin-top:0">
+      <button type="button" class="chip" onclick="jumpTo('capa1')">Tiempo</button>
+      <button type="button" class="chip" onclick="jumpTo('capa2')">Disparidad</button>
+      <button type="button" class="chip" onclick="jumpTo('capa3')">Cobertura</button>
+    </div>
     <button class="sync-btn" style="margin-left:auto" onclick="syncNow()">↻ Actualizar</button>
   </div>
   <!-- ── CAPA 1: TRABAJO CON CLIENTE VS. INTERNO ── -->
-  <div class="eyebrow">Capa 1 · ¿En qué se va el tiempo?</div>
+  <div class="eyebrow" id="capa1">Capa 1 · ¿En qué se va el tiempo?</div>
   <!-- KPIs principales -->
   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px;">
     <div class="kpi-card" style="border-top:2px solid var(--gold)">
@@ -474,8 +518,13 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
       <div id="activity-vi-breakdown"><div class="loading-state">Sin datos</div></div>
     </div>
   </div>
+  <!-- Temas marcados en actividades con detalle -->
+  <div class="full-card" style="margin-bottom:20px;">
+    <div class="dash-card-title">Temas trabajados · actividades con detalle <span style="color:var(--white-soft);font-weight:400;text-transform:none;letter-spacing:0">veces que se marcó cada tema (las horas se miden por actividad, no por tema)</span></div>
+    <div id="topic-breakdown"><div class="loading-state">Sin datos</div></div>
+  </div>
   <!-- ── CAPA 2: DISPARIDAD ── -->
-  <div class="eyebrow" style="margin-top:8px">Capa 2 · ¿Dónde hay disparidad? <span id="data-warning" style="color:var(--orange);font-size:9px;text-transform:none;letter-spacing:0;font-weight:400;font-style:italic"></span></div>
+  <div class="eyebrow" id="capa2" style="margin-top:8px">Capa 2 · ¿Dónde hay disparidad? <span id="data-warning" style="color:var(--orange);font-size:9px;text-transform:none;letter-spacing:0;font-weight:400;font-style:italic"></span></div>
   <!-- Por consultora -->
   <div class="dash-grid" style="margin-bottom:20px;">
     <div class="dash-card">
@@ -498,7 +547,7 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
     <div id="tier-activity-breakdown"><div class="loading-state">Sin datos suficientes · se necesitan registros en múltiples tiers</div></div>
   </div>
   <!-- ── CAPA 3: COMPARACIÓN Y COBERTURA ── -->
-  <div class="eyebrow" style="margin-top:8px">Capa 3 · Comparación y cobertura</div>
+  <div class="eyebrow" id="capa3" style="margin-top:8px">Capa 3 · Comparación y cobertura</div>
   <div class="full-card" style="margin-bottom:20px;">
     <div class="dash-card-title">Comparación directa · consultora vs. consultora</div>
     <div id="consultant-comparison"><div class="loading-state">Sin datos</div></div>
@@ -516,7 +565,7 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
     <button class="export-btn" onclick="exportCSV()">Descargar CSV →</button>
   </div>
 </div>
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 // ═══════════════════════════════════════════════════════
 // CONFIG
@@ -730,7 +779,24 @@ const INTERNAL_ACTIVITIES = ['Business Update','CX','Marketing','Apoyo con casos
   'Onboarding / bienvenida UP','Creación y desarrollo de documentos','Trabajo administrativo'];
 
 let allLogs = [];
-let selectedActivity = '';
+let selectedActivities = [];   // actividades marcadas en el formulario (una o varias del mismo día)
+let activityHours = {};        // actividad -> horas (sólo se usa cuando hay 2+ actividades)
+let activityTopics = {};       // actividad -> índices de DETAIL_TOPICS marcados
+// Actividades que abren la lista de temas (se pueden marcar varios)
+const DETAIL_ACTIVITIES = ['Sesión en vivo con cliente','Llamadas telefónicas','Visita','Responder consulta'];
+const DETAIL_TOPICS = [
+  'Catch up con líderes','Catch up con empleado','Solicitud de empleado para completar documento',
+  'Gestión de expediente de empleados','Gestión de documentos regulatorios de empleados',
+  'Reunión con empleado – desempeño/actitud','Reunión con empleado – situación personal',
+  'Reunión con empleado – explicación licencia/política','Reunión con cliente',
+  'Reunión de planificación – líderes','Reunión de mentoría – líderes',
+  'Seguimiento a asuntos pendientes – eventos especiales','Seguimiento a asuntos pendientes – desempeño de empleado',
+  'Seguimiento a asuntos pendientes – situación personal de empleado','Seguimiento a asuntos pendientes – cambios internos',
+  'Documentación post-reunión','Documentación antes de reunión','Creación de formulario','Creación de política',
+  'Envío de comunicado general','Planificación de eventos de celebración','Apoyo administrativo – portales patronales',
+  'Iniciativas para recibir fondos federales/estatales','Otros'
+];
+let topicOpen = '';           // actividad cuyo panel de temas está abierto (uno a la vez)
 let scriptUrl = '';
 // ── Init ────────────────────────────────────────────────
 function init() {
@@ -739,6 +805,10 @@ function init() {
   populateHoursSelect();
   populateConsultantSelect();
   populateClientSelect();
+  buildClientDatalist();
+  const cs = document.getElementById('f-client-search');
+  cs.addEventListener('input', ()=>resolveClientText(false));
+  cs.addEventListener('change', ()=>resolveClientText(true));
   document.getElementById('f-client').addEventListener('change', ()=>{ updatePasoField(); onClientChange(); });
   document.getElementById('f-consultant').addEventListener('change', renderRecentLogs);
   document.querySelectorAll('#view-register select, #view-register input').forEach(el=>el.addEventListener('change', ()=>{ const f=el.closest('.field'); if(f) f.classList.remove('field-missing'); }));
@@ -746,6 +816,10 @@ function init() {
   document.getElementById('f-hours').addEventListener('change', syncHourChips);
   document.querySelectorAll('#hour-chips .chip').forEach(b=>b.addEventListener('click', ()=>{ document.getElementById('f-hours').value=b.dataset.h; syncHourChips(); }));
   updatePasoField();
+  onClientChange();
+  enhanceA11y();
+  document.getElementById('f-date').addEventListener('change', syncDateChips);
+  ['change','input'].forEach(ev=>document.getElementById('view-register').addEventListener(ev, ()=>setTimeout(updateSummary,0)));
   populateDashConsultantFilter();
   setDashboardDefaults();
   checkConfig();
@@ -859,6 +933,7 @@ function setDate() {
   const mm   = String(now.getMonth()+1).padStart(2,'0');
   const dd   = String(now.getDate()).padStart(2,'0');
   document.getElementById('f-date').value = `${yyyy}-${mm}-${dd}`;
+  syncDateChips();
 }
 // ── Status dot ──────────────────────────────────────────
 function setStatus(state, text) {
@@ -894,34 +969,55 @@ async function loadLogs() {
 }
 async function syncNow() { await loadLogs(); }
 // ── Submit ───────────────────────────────────────────────
+// Un registro de la consultora = una fila por actividad marcada en el Sheet (así el dashboard sigue
+// midiendo horas por actividad). Los temas marcados viajan en Notas como "Detalle: tema; tema | nota".
 async function submitLog() {
   const consultant = document.getElementById('f-consultant').value;
   const client     = document.getElementById('f-client').value;
   const tier       = document.getElementById('f-tier').value;
-  const hours      = parseFloat(document.getElementById('f-hours').value);
   const errEl      = document.getElementById('form-error');
-  const needsHito = !!CLIENT_PLANS[client] && !document.getElementById('f-paso').value;
-  if (!consultant || !client || !tier || !selectedActivity || !hours || hours <= 0 || needsHito) {
+  const n          = selectedActivities.length;
+  const single     = parseFloat(document.getElementById('f-hours').value);
+  // Una actividad: usa el campo Duración. Varias: cada una trae su propia duración.
+  const hoursList  = selectedActivities.map(a => n===1 ? single : parseFloat(activityHours[a]));
+  const badHours   = n>1 ? hoursList.some(x=>!x || x<=0) : (!single || single<=0);
+  const needsHito  = !!CLIENT_PLANS[client] && !document.getElementById('f-paso').value;
+  if (!consultant || !client || !tier || n===0 || badHours || needsHito) {
     const miss = [];
     const mark = (id, bad, name) => { const el = document.getElementById(id); const f = el && (el.closest('.field') || el); if (f) f.classList.toggle('field-missing', !!bad); if (bad) miss.push(name); };
     mark('f-consultant', !consultant, 'consultora'); mark('f-client', !client, 'cliente');
-    mark('activity-grid', !selectedActivity, 'actividad'); mark('f-hours', !hours || hours <= 0, 'duración'); mark('f-paso', needsHito, 'hito del plan');
+    mark('activity-grid', n===0, 'actividad');
+    if (n>1) {
+      document.querySelectorAll('.act-card').forEach((c,i)=>{ const bad = !hoursList[i] || hoursList[i]<=0; c.classList.toggle('field-missing', bad); });
+      if (badHours) miss.push('duración de cada actividad');
+    } else {
+      mark('f-hours', !single || single<=0, 'duración');
+    }
+    mark('f-paso', needsHito, 'hito del plan');
     errEl.textContent = 'Falta: ' + miss.join(', ');
     errEl.style.display = 'inline';
     setTimeout(() => errEl.style.display = 'none', 3000);
+    const firstMissing = document.querySelector('.field-missing'); if (firstMissing && firstMissing.scrollIntoView) firstMissing.scrollIntoView({behavior:'smooth', block:'center'});
     return;
   }
-  const payload = {
-    fecha:      document.getElementById('f-date').value,
-    consultora: consultant,
-    cliente:    client,
-    tier:       tier,
-    actividad:  selectedActivity,
-    paso:       document.getElementById('f-paso').value || '—',
-    horas:      hours,
-    facturada:  document.getElementById('f-billed').value,
-    notas:      document.getElementById('f-notes').value,
-  };
+  const baseNotes = document.getElementById('f-notes').value.trim();
+  const payloads = selectedActivities.map((a,i)=>{
+    const topics = (activityTopics[a]||[]).map(k=>DETAIL_TOPICS[k]);
+    const parts = [];
+    if (topics.length) parts.push('Detalle: ' + topics.join('; '));
+    if (baseNotes && i===0) parts.push(baseNotes);
+    return {
+      fecha:      document.getElementById('f-date').value,
+      consultora: consultant,
+      cliente:    client,
+      tier:       tier,
+      actividad:  a,
+      paso:       document.getElementById('f-paso').value || '—',
+      horas:      hoursList[i],
+      facturada:  document.getElementById('f-billed').value,
+      notas:      parts.join(' | '),
+    };
+  });
   // UI: loading state
   const btn     = document.getElementById('submit-btn');
   const txt     = document.getElementById('submit-text');
@@ -931,19 +1027,23 @@ async function submitLog() {
   spinner.style.display = 'block';
   lsSet(LAST_CONSULTANT_KEY, consultant);
   // 1) Se guarda primero en este dispositivo: si el envío falla, nada se pierde.
-  const item = { ...payload, _localId: Date.now() + '-' + Math.random().toString(36).slice(2,7), _savedAt: new Date().toISOString() };
-  const queue = getPending(); queue.push(item); setPending(queue);
-  // 2) Se intenta enviar.
-  const ok = await sendOne(item);
+  const items = payloads.map(pl => ({ ...pl, _localId: Date.now() + '-' + Math.random().toString(36).slice(2,7), _savedAt: new Date().toISOString() }));
+  const queue = getPending(); items.forEach(it => queue.push(it)); setPending(queue);
+  // 2) Se intenta enviar, una fila por actividad. Las que fallen quedan en la cola y se reenvían solas.
+  const sentOk = [];
+  for (const it of items) { if (await sendOne(it)) sentOk.push(it); }
   resetSubmitBtn();
   clearForm();
-  if (ok) {
-    showToast('✓ Actividad registrada en el Sheet', 'success');
-    allLogs.unshift({ ...payload, Fecha: payload.fecha, Consultora: payload.consultora, Cliente: payload.cliente, Tier: payload.tier, Actividad: payload.actividad, Paso_UPway: payload.paso, Horas: payload.horas, Facturada: payload.facturada, Notas: payload.notas });
-    renderRecentLogs();
-    loadLogs(); // refresca en segundo plano, sin hacer esperar a la consultora
+  if (window.scrollTo) window.scrollTo({top:0, behavior:'smooth'});   // listo para el siguiente registro
+  if (sentOk.length === items.length) {
+    showToast(n>1 ? `✓ ${n} actividades registradas en el Sheet` : '✓ Actividad registrada en el Sheet', 'success');
   } else {
     showToast('Sin conexión: quedó guardado en este dispositivo y se enviará solo', 'warn');
+  }
+  if (sentOk.length) {
+    sentOk.slice().reverse().forEach(it => allLogs.unshift({ ...it, Fecha: it.fecha, Consultora: it.consultora, Cliente: it.cliente, Tier: it.tier, Actividad: it.actividad, Paso_UPway: it.paso, Horas: it.horas, Facturada: it.facturada, Notas: it.notas }));
+    renderRecentLogs();
+    loadLogs(); // refresca en segundo plano, sin hacer esperar a la consultora
   }
   renderPending();
 }
@@ -1057,7 +1157,7 @@ function renderRecentLogs() {
             <td class="col-cons" style="color:var(--white);font-weight:500">${l.Consultora || l.consultora || '—'}</td>
             <td style="color:var(--white)">${l.Cliente || l.cliente || '—'}</td>
             <td class="col-tier"><span style="color:${TIER_COLORS[l.Tier||l.tier]||'#888'};font-weight:700;font-size:10px">${l.Tier||l.tier||'—'}</span></td>
-            <td>${l.Actividad || l.actividad || '—'}</td>
+            <td>${l.Actividad || l.actividad || '—'}${detailOf(l).length ? `<div style="font-size:9px;color:var(--white-soft);margin-top:2px">${detailOf(l).map(escHtml).join(' · ')}</div>` : ''}</td>
             <td class="col-paso" style="font-size:10px">${l.Paso_UPway || l.paso || '—'}</td>
             <td><span class="hours-badge">${parseFloat(l.Horas||l.horas||0).toFixed(1)}h</span></td>
             <td class="col-fact"><span style="font-size:10px;font-weight:600;color:${(l.Facturada||l.facturada)==='si'?'var(--blue)':'var(--white-soft)'}">${(l.Facturada||l.facturada)==='si'?'Sí':'No'}</span></td>
@@ -1077,6 +1177,15 @@ function inRange(dateStr, from, to){
   if(to && d > new Date(to+'T23:59:59')) return false;
   return true;
 }
+// Un registro de un cliente dado de baja, con fecha posterior a su baja, no cuenta en ningún panel
+// (los meses anteriores a la baja siguen intactos). Aplica a cualquier cliente con endDate.
+function logClientActive(l){
+  const c = CLIENT_ROSTER.find(x=>x.name===(l.Cliente||l.cliente||''));
+  if(!c) return true;
+  const d = String(l.Fecha||l.fecha||'');
+  if(!/^\d{4}-\d{2}-\d{2}/.test(d)) return true;
+  return activeAsOf(c, d.slice(0,10));
+}
 // Respeta los 3 filtros (consultora, tier, fechas) — para KPIs, actividades y vista por consultora
 function getFiltered() {
   const fc = document.getElementById("dash-filter-consultant")?.value || "all";
@@ -1087,7 +1196,7 @@ function getFiltered() {
     const conOk  = fc==="all" || con(l)===fc;
     const tierOk = ft==="all" || tier(l)===ft;
     const dateOk = inRange(l.Fecha||l.fecha||"", from, to);
-    return conOk && tierOk && dateOk;
+    return conOk && tierOk && dateOk && logClientActive(l);
   });
 }
 // Sólo respeta el rango de fechas — para los paneles a nivel de cliente (cumplimiento y sin interacción),
@@ -1096,11 +1205,16 @@ function getFiltered() {
 function getFilteredByDate(){
   const from = document.getElementById("dash-filter-from")?.value || "";
   const to   = document.getElementById("dash-filter-to")?.value || "";
-  return allLogs.filter(l => inRange(l.Fecha||l.fecha||"", from, to));
+  return allLogs.filter(l => inRange(l.Fecha||l.fecha||"", from, to) && logClientActive(l));
 }
 function h(l) { return parseFloat(l.Horas||l.horas||0); }
 function tier(l) { return l.Tier||l.tier||''; }
 function act(l)  { return l.Actividad||l.actividad||''; }
+// Temas marcados en una actividad con detalle: viven en Notas como "Detalle: tema; tema | nota libre".
+function detailOf(l){
+  const m = String(l.Notas||l.notas||'').match(/^Detalle: ([^|]*)/);
+  return m ? m[1].split(';').map(t=>t.trim()).filter(Boolean) : [];
+}
 function con(l)  { return l.Consultora||l.consultora||''; }
 function bil(l)  { return l.Facturada||l.facturada||''; }
 function cli(l)  { return l.Cliente||l.cliente||''; }
@@ -1111,6 +1225,7 @@ function rangeDays(){
   return 30;
 }
 function renderDashboard() {
+  syncPresets();
   const fl       = getFiltered();
   const total    = fl.reduce((s,l)=>s+h(l),0);
   const billed   = fl.filter(l=>bil(l)==='si').reduce((s,l)=>s+h(l),0);
@@ -1163,6 +1278,7 @@ function renderDashboard() {
     : '<div class="loading-state">Sin datos</div>';
   // ── CAPA 1b: Registro de actividades · interno y con cliente (listas separadas por tipo fijo) ──
   renderActivityLists(fl);
+  renderTopicFrequency(fl);
   // ── CAPA 2a: Por consultora · trabajo con cliente vs. interno ──
   const byCon = {};
   const conColors = ['#2E6DFF','#FAB727','#4ECDC4','#A78BFA','#E8A0BF','#93C6E7'];
@@ -1257,6 +1373,32 @@ function renderDashboard() {
   // ── CAPA 3: comparación directa + clientes sin interacción ──
   renderConsultantComparison(fl);
   renderClientsWithoutActivity();
+}
+// ── Temas marcados en actividades con detalle (frecuencia, no horas) ──
+function renderTopicFrequency(fl){
+  const el = document.getElementById('topic-breakdown');
+  if(!el) return;
+  const counts = {}; let rowsWithDetail = 0;
+  fl.forEach(l=>{
+    const t = detailOf(l);
+    if(!t.length) return;
+    rowsWithDetail++;
+    t.forEach(x=>{ counts[x] = (counts[x]||0) + 1; });
+  });
+  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
+  if(!sorted.length){
+    el.innerHTML = '<div class="loading-state">Aún no hay registros con temas marcados en este rango.</div>';
+    return;
+  }
+  const max = sorted[0][1];
+  el.innerHTML = `<div style="font-size:9px;color:var(--white-soft);margin-bottom:12px">${rowsWithDetail} registro(s) con detalle en el rango</div>
+    <div style="display:flex;flex-direction:column;gap:8px">
+    ${sorted.map(([t,c])=>`<div style="display:grid;grid-template-columns:minmax(240px,1.2fr) 2fr 70px;gap:10px;align-items:center">
+      <div style="font-size:11px;color:var(--white)">${escHtml(t)}</div>
+      <div class="bar-track"><div class="bar-fill" style="width:${c/max*100}%;background:var(--blue)"></div></div>
+      <div style="font-size:11px;font-weight:700;color:var(--white);text-align:right">${c} ${c===1?'vez':'veces'}</div>
+    </div>`).join('')}
+    </div>`;
 }
 // ── Registro de actividades · interno y con cliente (reemplaza el panel visible/invisible por actividad) ──
 function renderActivityLists(fl){
@@ -1457,38 +1599,93 @@ function onClientChange(){
   badge.textContent = (client && tier && tier !== 'N/A') ? '· ' + tier : '';
   badge.style.color = TIER_COLORS[tier] || 'var(--white-soft)';
   if (client) document.getElementById('f-billed').value = client === 'UPTURN' ? 'no' : 'si';
-  setActivityGroups(client ? (client === 'UPTURN' ? 'internal' : 'client') : 'all');
+  // sincroniza el buscador, el selector "Un cliente / Trabajo interno UP" y la etiqueta de tipo de trabajo
+  const internal = client === 'UPTURN';
+  const inp = document.getElementById('f-client-search');
+  if (inp) { inp.style.display = internal ? 'none' : ''; if (document.activeElement !== inp) inp.value = internal ? '' : client; }
+  document.querySelectorAll('#work-type .chip').forEach(b => b.classList.toggle('on', b.dataset.type === (internal ? 'internal' : 'client')));
+  updateWorkBadge();
+  setActivityGroups(client ? (client === 'UPTURN' ? 'internal' : 'client') : 'none');
 }
 let actMode = 'all';
 function setActivityGroups(mode){
   actMode = mode;
   const show = (id, on) => { const el = document.getElementById(id); if (el) el.style.display = on ? '' : 'none'; };
-  show('grp-client-h', mode !== 'internal'); show('activity-grid', mode !== 'internal');
-  show('grp-internal-h', mode !== 'client'); show('activity-grid-internal', mode !== 'client');
+  const cl = mode === 'all' || mode === 'client', it = mode === 'all' || mode === 'internal';
+  show('grp-client-h', cl); show('activity-grid', cl);
+  show('grp-internal-h', it); show('activity-grid-internal', it);
+  show('act-hint', mode === 'none');
   const t = document.getElementById('toggle-acts');
-  t.style.display = mode === 'all' ? 'none' : '';
+  t.style.display = (mode === 'client' || mode === 'internal') ? '' : 'none';
   t.textContent = mode === 'client' ? '+ Ver actividades internas UP' : '+ Ver actividades con cliente';
+}
+// ── Cliente con buscador + tipo de trabajo ──
+function normTxt(t){ return String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim(); }
+function buildClientDatalist(){
+  const dl = document.getElementById('client-list'); if (!dl) return;
+  dl.innerHTML = '';
+  document.querySelectorAll('#f-client optgroup').forEach(og=>{
+    if (og.label.indexOf('Interno') >= 0) return;
+    og.querySelectorAll('option').forEach(o=>{ const op = document.createElement('option'); op.value = o.textContent; op.label = og.label; dl.appendChild(op); });
+  });
+}
+function clientNames(){ return [...document.querySelectorAll('#client-list option')].map(o=>o.value); }
+// strict=true (al salir del campo): acepta una coincidencia parcial única; si no hay, limpia y avisa
+function resolveClientText(strict){
+  const inp = document.getElementById('f-client-search'), sel = document.getElementById('f-client');
+  const q = normTxt(inp.value), names = clientNames();
+  let hit = names.find(n => normTxt(n) === q);
+  if (!hit && strict && q) { const m = names.filter(n => normTxt(n).includes(q)); if (m.length === 1) hit = m[0]; }
+  if (hit) { if (sel.value !== hit) { sel.value = hit; sel.dispatchEvent(new Event('change')); } inp.value = hit; return true; }
+  if (sel.value && sel.value !== 'UPTURN') { sel.value = ''; sel.dispatchEvent(new Event('change')); }
+  if (strict && q) { inp.value = ''; showToast('Elige un cliente de la lista', 'warn'); }
+  return false;
+}
+function setWorkType(type){
+  const sel = document.getElementById('f-client'), inp = document.getElementById('f-client-search');
+  if (type === 'internal') sel.value = 'UPTURN'; else if (sel.value === 'UPTURN') sel.value = '';
+  sel.dispatchEvent(new Event('change'));
+  if (type === 'client' && inp) inp.focus();
+}
+function updateWorkBadge(){
+  const b = document.getElementById('work-badge'); if (!b) return;
+  const client = document.getElementById('f-client').value;
+  if (!client) { b.textContent = 'Se define según el cliente'; b.style.color = 'var(--white-soft)'; return; }
+  const si = document.getElementById('f-billed').value === 'si';
+  b.textContent = si ? 'Trabajo con cliente' : 'Trabajo interno';
+  b.style.color = si ? 'var(--blue-tint)' : 'var(--complete)';
 }
 function showAllActivities(){ setActivityGroups('all'); }
 function setDayOffset(n){
   const d = new Date(); d.setDate(d.getDate() - n);
   const pad = x => String(x).padStart(2,'0');
   document.getElementById('f-date').value = `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+  syncDateChips(); updateSummary();
+}
+function syncDateChips(){
+  const v = document.getElementById('f-date').value, pad = x => String(x).padStart(2,'0');
+  document.querySelectorAll('[data-off]').forEach(b=>{
+    const d = new Date(); d.setDate(d.getDate() - parseInt(b.dataset.off,10));
+    b.classList.toggle('on', v === `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`);
+  });
 }
 function syncHourChips(){
   const v = document.getElementById('f-hours').value;
   document.querySelectorAll('#hour-chips .chip').forEach(b => b.classList.toggle('on', b.dataset.h === v));
+  updateSummary();
 }
 function repeatLog(i){
   const l = (window._recentShown || [])[i]; if (!l) return;
   const sel = document.getElementById('f-client'); sel.value = l.Cliente || l.cliente || '';
   sel.dispatchEvent(new Event('change'));
+  const csr = document.getElementById('f-client-search'); if (csr && sel.value && sel.value !== 'UPTURN') csr.value = sel.value;
   const act = l.Actividad || l.actividad;
   const pill = [...document.querySelectorAll('.activity-pill')].find(p => p.dataset.activity === act);
+  resetActivities();
   if (pill) { setActivityGroups('all'); selectActivity(pill); }
   const h = parseFloat(l.Horas || l.horas || 0);
   const hs = document.getElementById('f-hours'); if ([...hs.options].some(o => o.value === String(h))) hs.value = String(h); syncHourChips();
-  const fb = (l.Facturada || l.facturada); if (fb === 'si' || fb === 'no') document.getElementById('f-billed').value = fb;
+  const fb = (l.Facturada || l.facturada); if (fb === 'si' || fb === 'no') { document.getElementById('f-billed').value = fb; updateWorkBadge(); }
   const paso = l.Paso_UPway || l.paso; const ps = document.getElementById('f-paso'); if (paso && [...ps.options].some(o => o.value === paso || o.textContent === paso)) ps.value = paso;
   setDayOffset(0);
   document.getElementById('f-notes').value = '';
@@ -1500,12 +1697,173 @@ function confirmDelete(btn, id){
   btn.classList.add('confirming'); btn.textContent = '¿Eliminar?';
   setTimeout(() => { btn.classList.remove('confirming'); btn.textContent = '✕'; }, 3000);
 }
+// ── Selección de actividades (una o varias) y temas ──
+function escHtml(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function hoursOptionsHTML(sel){
+  let out = '<option value="">— duración —</option>';
+  for(let mins = 15; mins <= 720; mins += 15){
+    const hrs = Math.floor(mins/60), rem = mins % 60;
+    const label = hrs===0 ? `${rem} min` : (rem===0 ? (hrs===1 ? '1 hora' : `${hrs} horas`) : `${hrs}h ${rem} min`);
+    const v = (mins/60).toString();
+    out += `<option value="${v}"${String(sel)===v?' selected':''}>${label}</option>`;
+  }
+  return out;
+}
+function fmtDur(hrs){
+  const mins = Math.round(hrs*60), hh = Math.floor(mins/60), mm = mins % 60;
+  return hh===0 ? `${mm} min` : (mm===0 ? `${hh}h` : `${hh}h ${mm} min`);
+}
 function selectActivity(el) {
   const g = document.getElementById('activity-grid'); if (g) g.classList.remove('field-missing');
-  document.querySelectorAll('.activity-pill').forEach(p=>p.classList.remove('selected'));
-  el.classList.add('selected');
-  selectedActivity = el.dataset.activity;
+  const a = el.dataset.activity;
+  const i = selectedActivities.indexOf(a);
+  if (i >= 0) {
+    selectedActivities.splice(i,1);
+    el.classList.remove('selected'); el.setAttribute('aria-pressed','false');
+    delete activityHours[a]; delete activityTopics[a];
+    if (topicOpen === a) topicOpen = '';
+    // de 2 a 1 actividad: la duración vuelve al campo normal
+    if (selectedActivities.length === 1) {
+      const only = selectedActivities[0];
+      if (activityHours[only]) { document.getElementById('f-hours').value = activityHours[only]; syncHourChips(); }
+    }
+  } else {
+    selectedActivities.push(a);
+    el.classList.add('selected'); el.setAttribute('aria-pressed','true');
+    if (DETAIL_ACTIVITIES.includes(a)) topicOpen = a;   // se abre sola la lista de temas de la actividad recién marcada
+    // de 1 a 2 actividades: la duración ya elegida pasa a la primera
+    if (selectedActivities.length === 2) {
+      const first = selectedActivities[0];
+      const cur = document.getElementById('f-hours').value;
+      if (cur && !activityHours[first]) activityHours[first] = cur;
+    }
+  }
+  renderActivityDetail();
+  if (i < 0 && DETAIL_ACTIVITIES.includes(a)) {
+    const idx = selectedActivities.indexOf(a);
+    setTimeout(()=>{ const c = document.querySelectorAll('.act-card')[idx]; if (c && c.scrollIntoView) c.scrollIntoView({behavior:'smooth', block:'nearest'}); }, 30);
+  }
 }
+function deselectActivityByName(a){
+  const el = [...document.querySelectorAll('.activity-pill')].find(p=>p.dataset.activity===a);
+  if (el && selectedActivities.includes(a)) selectActivity(el);
+}
+function resetActivities(){
+  selectedActivities = []; activityHours = {}; activityTopics = {}; topicOpen = '';
+  document.querySelectorAll('.activity-pill').forEach(p=>{ p.classList.remove('selected'); p.setAttribute('aria-pressed','false'); });
+  renderActivityDetail();
+}
+function setActivityHours(i, v){
+  const a = selectedActivities[i];
+  if (a === undefined) return;
+  activityHours[a] = v;
+  const card = document.querySelectorAll('.act-card')[i]; if (card) card.classList.remove('field-missing');
+  updateHoursTotal();
+  updateSummary();
+}
+function topicToggleLabel(a, open){
+  const n = (activityTopics[a]||[]).length;
+  return `${open?'▾':'▸'} ¿Qué trabajaste? <span style="opacity:.7">(opcional)</span>${n?` · <strong>${n} marcado${n>1?'s':''}</strong>`:''}`;
+}
+function toggleTopic(i, t, el){
+  const a = selectedActivities[i];
+  if (a === undefined) return;
+  const arr = activityTopics[a] || (activityTopics[a] = []);
+  const k = arr.indexOf(t);
+  if (k >= 0) arr.splice(k,1); else arr.push(t);
+  // se actualiza en el sitio (sin redibujar) para no perder el foco del teclado
+  if (el) { el.classList.toggle('selected', k < 0); el.setAttribute('aria-pressed', String(k < 0)); }
+  const btn = document.querySelector(`.topic-toggle[data-i="${i}"]`); if (btn) btn.innerHTML = topicToggleLabel(a, true);
+}
+function toggleTopicPanel(i){
+  const a = selectedActivities[i];
+  if (a === undefined) return;
+  topicOpen = (topicOpen === a) ? '' : a;
+  renderActivityDetail();
+}
+function updateHoursTotal(){
+  const multi = selectedActivities.length > 1;
+  const sel = document.getElementById('f-hours');
+  const tot = document.getElementById('hours-total');
+  const chips = document.getElementById('hour-chips');
+  if (!sel || !tot) return;
+  sel.style.display = multi ? 'none' : '';
+  if (chips) chips.style.display = multi ? 'none' : '';
+  tot.style.display = multi ? 'block' : 'none';
+  if (multi) {
+    const total = selectedActivities.reduce((sum,a)=>sum+(parseFloat(activityHours[a])||0),0);
+    tot.textContent = total>0 ? `Total del día: ${fmtDur(total)}` : 'Se suma de cada actividad';
+  }
+}
+function renderActivityDetail(){
+  const box = document.getElementById('activity-detail');
+  if (!box) return;
+  const multi = selectedActivities.length > 1;
+  updateHoursTotal();
+  box.innerHTML = selectedActivities.map((a,i)=>{
+    const hasTopics = DETAIL_ACTIVITIES.includes(a);
+    if (!multi && !hasTopics) return '';            // una sola actividad sin temas: no hace falta tarjeta
+    const picked = activityTopics[a] || [];
+    const open = hasTopics && topicOpen === a;
+    const topicsHtml = !hasTopics ? '' : `
+      <button type="button" class="topic-toggle" data-i="${i}" aria-expanded="${open}" onclick="toggleTopicPanel(${i})">${topicToggleLabel(a, open)}</button>
+      ${open
+        ? `<div class="topic-grid">${DETAIL_TOPICS.map((t,k)=>`<div class="topic-chip${picked.includes(k)?' selected':''}" role="button" tabindex="0" aria-pressed="${picked.includes(k)}" onclick="toggleTopic(${i},${k},this)">${escHtml(t)}</div>`).join('')}</div>`
+        : (picked.length ? `<div class="topic-summary">${picked.map(k=>escHtml(DETAIL_TOPICS[k])).join(' · ')}</div>` : '')}`;
+    return `<div class="act-card">
+      <div class="act-head">
+        <div class="act-name">${escHtml(a)}</div>
+        ${multi ? `<select aria-label="Duración de ${escHtml(a)}" style="max-width:170px" onchange="setActivityHours(${i},this.value)">${hoursOptionsHTML(activityHours[a]||'')}</select>` : ''}
+      </div>${topicsHtml}
+    </div>`;
+  }).join('');
+  updateSummary();
+}
+// Resumen antes de enviar: confirma de un vistazo qué se va a registrar
+function updateSummary(){
+  const bar = document.getElementById('summary-bar'); if (!bar) return;
+  const c = document.getElementById('f-consultant').value, cl = document.getElementById('f-client').value;
+  const n = selectedActivities.length;
+  if (!c || !cl || !n) { bar.style.display = 'none'; return; }
+  const hrsOf = a => parseFloat(n===1 ? document.getElementById('f-hours').value : activityHours[a]) || 0;
+  const parts = selectedActivities.map(a => `${escHtml(a)} <span style="color:var(--gold)">(${hrsOf(a) ? fmtDur(hrsOf(a)) : 'falta duración'})</span>`);
+  const total = selectedActivities.reduce((sum,a)=>sum+hrsOf(a),0);
+  const date = document.getElementById('f-date').value;
+  const when = date === todayStr() ? 'hoy' : date;
+  bar.innerHTML = `<strong>Vas a registrar:</strong> ${escHtml(c)} · ${escHtml(cl)} · ${parts.join(' + ')}${n>1 && total>0 ? ` · <strong>Total ${fmtDur(total)}</strong>` : ''} · ${escHtml(when)}`;
+  bar.style.display = 'block';
+}
+// Accesibilidad: botones accionables con teclado, nombres para lectores de pantalla
+function enhanceA11y(){
+  document.querySelectorAll('.activity-pill').forEach(p=>{ p.setAttribute('role','button'); p.setAttribute('tabindex','0'); p.setAttribute('aria-pressed','false'); });
+  const labels = {'f-consultant':'Consultora','f-client':'Cliente','f-client-search':'Cliente: escribe o elige','f-tier':'Tier','f-paso':'Paso o hito del plan','f-date':'Fecha','f-hours':'Duración','f-billed':'¿Facturada al cliente?','f-notes':'Notas'};
+  Object.entries(labels).forEach(([id,l])=>{ const el = document.getElementById(id); if (el) el.setAttribute('aria-label', l); });
+  document.addEventListener('keydown', e=>{
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.activity-pill, .topic-chip')) { e.preventDefault(); e.target.click(); }
+  });
+}
+// Dashboard: periodos rápidos y saltos entre capas
+function ymd(d){ const pad = x => String(x).padStart(2,'0'); return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`; }
+function presetRange(k){
+  const now = new Date();
+  if (k === 'month') return [new Date(now.getFullYear(), now.getMonth(), 1), now];
+  if (k === 'prev')  return [new Date(now.getFullYear(), now.getMonth()-1, 1), new Date(now.getFullYear(), now.getMonth(), 0)];
+  const a = new Date(now); a.setDate(a.getDate()-29); return [a, now];
+}
+function setPreset(k){
+  const [a,b] = presetRange(k);
+  document.getElementById('dash-filter-from').value = ymd(a);
+  document.getElementById('dash-filter-to').value = ymd(b);
+  renderDashboard();
+}
+function syncPresets(){
+  const f = document.getElementById('dash-filter-from').value, t = document.getElementById('dash-filter-to').value;
+  document.querySelectorAll('#preset-chips .chip').forEach(btn=>{
+    const [a,b] = presetRange(btn.dataset.preset);
+    btn.classList.toggle('on', f === ymd(a) && t === ymd(b));
+  });
+}
+function jumpTo(id){ const el = document.getElementById(id); if (el && el.scrollIntoView) el.scrollIntoView({behavior:'smooth', block:'start'}); }
 function switchView(v, btn) {
   document.querySelectorAll('.view').forEach(el=>el.classList.remove('active'));
   document.querySelectorAll('.view-btn').forEach(el=>el.classList.remove('active'));
@@ -1517,9 +1875,9 @@ function clearForm() {
   ['f-client','f-tier','f-paso','f-hours','f-notes'].forEach(id=>{const el=document.getElementById(id);if(el)el.value='';});
   const billed=document.getElementById('f-billed'); if(billed) billed.selectedIndex=0;
   restoreLastConsultant();
-  document.querySelectorAll('.activity-pill').forEach(p=>p.classList.remove('selected'));
-  selectedActivity='';
+  resetActivities();
   updatePasoField();
+  const cs = document.getElementById('f-client-search'); if (cs) cs.value = '';
   onClientChange();
   syncHourChips();
   document.querySelectorAll('.field-missing').forEach(e=>e.classList.remove('field-missing'));
@@ -1528,7 +1886,7 @@ function clearForm() {
 function showToast(msg, type='success') {
   const t=document.getElementById('toast');
   t.textContent=msg; t.className='toast '+type; t.style.display='block';
-  setTimeout(()=>t.style.display='none',3000);
+  setTimeout(()=>t.style.display='none',4500);
 }
 function exportCSV() {
   if(!allLogs.length){showToast('Sin registros para exportar','error');return;}
