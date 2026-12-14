@@ -139,6 +139,16 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
 .eyebrow { scroll-margin-top: 130px; }
 .nav-sep { width: 1px; height: 20px; background: var(--border); margin: 0 4px; }
 .work-badge { border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-size: 12px; font-weight: 600; background: var(--input-bg); color: var(--white-soft); }
+.topic-times { margin-top: 12px; }
+.tt-title { font-size: 10px; font-weight: 700; color: var(--white-soft); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.tt-title span { text-transform: none; letter-spacing: 0; font-weight: 400; }
+.tt-row { display: flex; gap: 8px; align-items: center; margin-bottom: 6px; }
+.tt-name { flex: 1; font-size: 11px; color: var(--white); line-height: 1.3; }
+.tt-row select { max-width: 150px; }
+.tt-row.tt-missing select { outline: 2px solid var(--red); outline-offset: 2px; }
+.tt-x { background: none; border: none; color: var(--white-soft); cursor: pointer; font-size: 14px; padding: 4px 8px; }
+.tt-x:hover { color: var(--red); }
+.tt-total { font-size: 11px; color: var(--gold); text-align: right; }
 /* ── SUBMIT ── */
 .submit-row { display: flex; justify-content: space-between; align-items: center; margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--border); }
 .submit-btn { background: var(--blue); color: var(--white); border: none; border-radius: 8px; padding: 12px 32px; font-family: 'Poppins',sans-serif; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; cursor: pointer; transition: all 0.15s; display: flex; align-items: center; gap: 8px; }
@@ -520,7 +530,7 @@ input[type="date"]::-webkit-datetime-edit-year-field:focus { background: rgba(46
   </div>
   <!-- Temas marcados en actividades con detalle -->
   <div class="full-card" style="margin-bottom:20px;">
-    <div class="dash-card-title">Temas trabajados · actividades con detalle <span style="color:var(--white-soft);font-weight:400;text-transform:none;letter-spacing:0">veces que se marcó cada tema (las horas se miden por actividad, no por tema)</span></div>
+    <div class="dash-card-title">Tiempo por tema · dentro de cada actividad <span style="color:var(--white-soft);font-weight:400;text-transform:none;letter-spacing:0">cuánto toma cada cosa dentro de Visita, Sesión en vivo, Llamadas y Responder consulta</span></div>
     <div id="topic-breakdown"><div class="loading-state">Sin datos</div></div>
   </div>
   <!-- ── CAPA 2: DISPARIDAD ── -->
@@ -781,7 +791,7 @@ const INTERNAL_ACTIVITIES = ['Business Update','CX','Marketing','Apoyo con casos
 let allLogs = [];
 let selectedActivities = [];   // actividades marcadas en el formulario (una o varias del mismo día)
 let activityHours = {};        // actividad -> horas (sólo se usa cuando hay 2+ actividades)
-let activityTopics = {};       // actividad -> índices de DETAIL_TOPICS marcados
+let activityTopics = {};       // actividad -> { índice de DETAIL_TOPICS: horas (texto) } — la duración de la actividad es la suma de sus temas
 // Actividades que abren la lista de temas (se pueden marcar varios)
 const DETAIL_ACTIVITIES = ['Sesión en vivo con cliente','Llamadas telefónicas','Visita','Responder consulta'];
 const DETAIL_TOPICS = [
@@ -979,8 +989,9 @@ async function submitLog() {
   const n          = selectedActivities.length;
   const single     = parseFloat(document.getElementById('f-hours').value);
   // Una actividad: usa el campo Duración. Varias: cada una trae su propia duración.
-  const hoursList  = selectedActivities.map(a => n===1 ? single : parseFloat(activityHours[a]));
-  const badHours   = n>1 ? hoursList.some(x=>!x || x<=0) : (!single || single<=0);
+  const hoursList  = selectedActivities.map(hoursFor);
+  const topicGap   = selectedActivities.some(a => !topicsComplete(a));
+  const badHours   = n ? (hoursList.some(x=>!x || x<=0) || topicGap) : (!single || single<=0);
   const needsHito  = !!CLIENT_PLANS[client] && !document.getElementById('f-paso').value;
   if (!consultant || !client || !tier || n===0 || badHours || needsHito) {
     const miss = [];
@@ -988,10 +999,15 @@ async function submitLog() {
     mark('f-consultant', !consultant, 'consultora'); mark('f-client', !client, 'cliente');
     mark('activity-grid', n===0, 'actividad');
     if (n>1) {
-      document.querySelectorAll('.act-card').forEach((c,i)=>{ const bad = !hoursList[i] || hoursList[i]<=0; c.classList.toggle('field-missing', bad); });
-      if (badHours) miss.push('duración de cada actividad');
-    } else {
+      const noTopics = i => topicKeys(selectedActivities[i]).length === 0;
+      document.querySelectorAll('.act-card').forEach((c,i)=>{ c.classList.toggle('field-missing', (!hoursList[i] || hoursList[i]<=0) && noTopics(i)); });
+      if (hoursList.some((x,i)=>(!x || x<=0) && noTopics(i))) miss.push('duración de cada actividad');
+    } else if (!(n === 1 && topicKeys(selectedActivities[0]).length)) {
       mark('f-hours', !single || single<=0, 'duración');
+    }
+    if (topicGap) {
+      selectedActivities.forEach((a,i)=>{ const ks = topicKeys(a); document.querySelectorAll(`#tt-${i} .tt-row`).forEach((r,j)=>r.classList.toggle('tt-missing', !(parseFloat(activityTopics[a][ks[j]]) > 0))); });
+      miss.push('tiempo de cada tema marcado');
     }
     mark('f-paso', needsHito, 'hito del plan');
     errEl.textContent = 'Falta: ' + miss.join(', ');
@@ -1002,7 +1018,7 @@ async function submitLog() {
   }
   const baseNotes = document.getElementById('f-notes').value.trim();
   const payloads = selectedActivities.map((a,i)=>{
-    const topics = (activityTopics[a]||[]).map(k=>DETAIL_TOPICS[k]);
+    const topics = topicKeys(a).map(k=>`${DETAIL_TOPICS[k]} (${Math.round(parseFloat(activityTopics[a][k])*60)} min)`);
     const parts = [];
     if (topics.length) parts.push('Detalle: ' + topics.join('; '));
     if (baseNotes && i===0) parts.push(baseNotes);
@@ -1157,7 +1173,7 @@ function renderRecentLogs() {
             <td class="col-cons" style="color:var(--white);font-weight:500">${l.Consultora || l.consultora || '—'}</td>
             <td style="color:var(--white)">${l.Cliente || l.cliente || '—'}</td>
             <td class="col-tier"><span style="color:${TIER_COLORS[l.Tier||l.tier]||'#888'};font-weight:700;font-size:10px">${l.Tier||l.tier||'—'}</span></td>
-            <td>${l.Actividad || l.actividad || '—'}${detailOf(l).length ? `<div style="font-size:9px;color:var(--white-soft);margin-top:2px">${detailOf(l).map(escHtml).join(' · ')}</div>` : ''}</td>
+            <td>${l.Actividad || l.actividad || '—'}${detailItems(l).length ? `<div style="font-size:9px;color:var(--white-soft);margin-top:2px">${detailItems(l).map(x=>escHtml(x.name)+(x.min?' · '+fmtDur(x.min/60):'')).join(' | ')}</div>` : ''}</td>
             <td class="col-paso" style="font-size:10px">${l.Paso_UPway || l.paso || '—'}</td>
             <td><span class="hours-badge">${parseFloat(l.Horas||l.horas||0).toFixed(1)}h</span></td>
             <td class="col-fact"><span style="font-size:10px;font-weight:600;color:${(l.Facturada||l.facturada)==='si'?'var(--blue)':'var(--white-soft)'}">${(l.Facturada||l.facturada)==='si'?'Sí':'No'}</span></td>
@@ -1210,11 +1226,17 @@ function getFilteredByDate(){
 function h(l) { return parseFloat(l.Horas||l.horas||0); }
 function tier(l) { return l.Tier||l.tier||''; }
 function act(l)  { return l.Actividad||l.actividad||''; }
-// Temas marcados en una actividad con detalle: viven en Notas como "Detalle: tema; tema | nota libre".
-function detailOf(l){
+// Temas marcados en una actividad con detalle: viven en Notas como "Detalle: tema (45 min); tema (15 min) | nota libre".
+// Los registros anteriores al desglose por tiempo traen sólo el nombre del tema (min = null).
+function detailItems(l){
   const m = String(l.Notas||l.notas||'').match(/^Detalle: ([^|]*)/);
-  return m ? m[1].split(';').map(t=>t.trim()).filter(Boolean) : [];
+  if (!m) return [];
+  return m[1].split(';').map(t=>t.trim()).filter(Boolean).map(t=>{
+    const x = t.match(/^(.*?)\s*\((\d+) min\)$/);
+    return x ? {name:x[1], min:parseInt(x[2],10)} : {name:t, min:null};
+  });
 }
+function detailOf(l){ return detailItems(l).map(x=>x.name); }
 function con(l)  { return l.Consultora||l.consultora||''; }
 function bil(l)  { return l.Facturada||l.facturada||''; }
 function cli(l)  { return l.Cliente||l.cliente||''; }
@@ -1374,31 +1396,37 @@ function renderDashboard() {
   renderConsultantComparison(fl);
   renderClientsWithoutActivity();
 }
-// ── Temas marcados en actividades con detalle (frecuencia, no horas) ──
+// ── Tiempo por tema dentro de las actividades con detalle ──
+let topicActFilter = 'all';
+function setTopicFilter(v){ topicActFilter = v; renderTopicFrequency(getFiltered()); }
 function renderTopicFrequency(fl){
   const el = document.getElementById('topic-breakdown');
-  if(!el) return;
-  const counts = {}; let rowsWithDetail = 0;
-  fl.forEach(l=>{
-    const t = detailOf(l);
-    if(!t.length) return;
-    rowsWithDetail++;
-    t.forEach(x=>{ counts[x] = (counts[x]||0) + 1; });
-  });
-  const sorted = Object.entries(counts).sort((a,b)=>b[1]-a[1]);
-  if(!sorted.length){
-    el.innerHTML = '<div class="loading-state">Aún no hay registros con temas marcados en este rango.</div>';
-    return;
-  }
-  const max = sorted[0][1];
-  el.innerHTML = `<div style="font-size:9px;color:var(--white-soft);margin-bottom:12px">${rowsWithDetail} registro(s) con detalle en el rango</div>
-    <div style="display:flex;flex-direction:column;gap:8px">
-    ${sorted.map(([t,c])=>`<div style="display:grid;grid-template-columns:minmax(240px,1.2fr) 2fr 70px;gap:10px;align-items:center">
-      <div style="font-size:11px;color:var(--white)">${escHtml(t)}</div>
-      <div class="bar-track"><div class="bar-fill" style="width:${c/max*100}%;background:var(--blue)"></div></div>
-      <div style="font-size:11px;font-weight:700;color:var(--white);text-align:right">${c} ${c===1?'vez':'veces'}</div>
-    </div>`).join('')}
-    </div>`;
+  if (!el) return;
+  const scope = fl.filter(l => DETAIL_ACTIVITIES.includes(act(l)) && (topicActFilter === 'all' || act(l) === topicActFilter));
+  const chips = ['all', ...DETAIL_ACTIVITIES].map(v=>`<button type="button" class="chip${topicActFilter===v?' on':''}" onclick="setTopicFilter('${v}')">${v==='all'?'Todas':escHtml(v)}</button>`).join('');
+  const head = `<div class="chips" style="margin:0 0 14px">${chips}</div>`;
+  if (!scope.length) { el.innerHTML = head + '<div class="loading-state">Sin registros de estas actividades en el rango.</div>'; return; }
+  const hrs = scope.map(l=>h(l)), totalH = hrs.reduce((a,b)=>a+b,0);
+  const avg = totalH/scope.length, mn = Math.min(...hrs), mx = Math.max(...hrs);
+  const topics = {}; let timedMin = 0;
+  scope.forEach(l=>detailItems(l).forEach(t=>{
+    const o = topics[t.name] || (topics[t.name] = {min:0, count:0, timed:0});
+    o.count++;
+    if (t.min != null) { o.min += t.min; o.timed++; timedMin += t.min; }
+  }));
+  const covered = totalH>0 ? Math.min(100, Math.round(timedMin/60/totalH*100)) : 0;
+  const list = Object.entries(topics).sort((a,b)=>b[1].min-a[1].min || b[1].count-a[1].count);
+  const maxMin = Math.max(...list.map(([,o])=>o.min), 1);
+  el.innerHTML = head +
+    `<div style="font-size:11px;color:var(--white);margin-bottom:6px"><strong>${scope.length}</strong> registro(s) · <strong>${totalH.toFixed(1)}h</strong> en total · promedio <strong>${fmtDur(avg)}</strong> por registro (mín ${fmtDur(mn)} · máx ${fmtDur(mx)})</div>
+     <div style="font-size:10px;color:var(--white-soft);margin-bottom:14px">${(timedMin/60).toFixed(1)}h de ${totalH.toFixed(1)}h tienen desglose por tema (${covered}%)${covered<100?' · el resto son registros sin desglose':''}</div>` +
+    (list.length
+      ? `<div style="display:flex;flex-direction:column;gap:8px">${list.map(([name,o])=>`<div style="display:grid;grid-template-columns:minmax(200px,1.2fr) 2fr minmax(150px,auto);gap:10px;align-items:center">
+          <div style="font-size:11px;color:var(--white)">${escHtml(name)}</div>
+          <div class="bar-track"><div class="bar-fill" style="width:${Math.round(o.min/maxMin*100)}%;background:var(--blue)"></div></div>
+          <div style="font-size:11px;color:var(--white);text-align:right"><strong>${o.min?fmtDur(o.min/60):'—'}</strong> <span style="color:var(--white-soft)">· ${o.count} ${o.count===1?'vez':'veces'}${o.timed?` · prom ${fmtDur(o.min/o.timed/60)}`:''}</span></div>
+        </div>`).join('')}</div>`
+      : '<div class="loading-state">Aún no hay temas marcados en estos registros.</div>');
 }
 // ── Registro de actividades · interno y con cliente (reemplaza el panel visible/invisible por actividad) ──
 function renderActivityLists(fl){
@@ -1761,19 +1789,64 @@ function setActivityHours(i, v){
   updateHoursTotal();
   updateSummary();
 }
+function topicKeys(a){ return Object.keys(activityTopics[a]||{}).map(Number).sort((x,y)=>x-y); }
+// Horas de una actividad: si tiene temas marcados es la suma de sus tiempos; si no, la duración que se eligió a mano.
+function hoursFor(a){
+  const ks = topicKeys(a);
+  if (ks.length) return ks.reduce((sum,k)=>sum+(parseFloat(activityTopics[a][k])||0),0);
+  return selectedActivities.length === 1 ? (parseFloat(document.getElementById('f-hours').value)||0) : (parseFloat(activityHours[a])||0);
+}
+function topicsComplete(a){ return topicKeys(a).every(k => parseFloat(activityTopics[a][k]) > 0); }
 function topicToggleLabel(a, open){
-  const n = (activityTopics[a]||[]).length;
-  return `${open?'▾':'▸'} ¿Qué trabajaste? <span style="opacity:.7">(opcional)</span>${n?` · <strong>${n} marcado${n>1?'s':''}</strong>`:''}`;
+  const n = topicKeys(a).length;
+  return `${open?'▾':'▸'} Desglosar por tema <span style="opacity:.7">(opcional · pon el tiempo de cada uno)</span>${n?` · <strong>${n} marcado${n>1?'s':''}</strong>`:''}`;
+}
+function topicTimesHtml(i){
+  const a = selectedActivities[i], ks = topicKeys(a);
+  if (!ks.length) return '';
+  const total = hoursFor(a);
+  return `<div class="tt-title">Tiempo por tema <span>(la suma es la duración de la actividad)</span></div>` +
+    ks.map(k=>`<div class="tt-row"><div class="tt-name">${escHtml(DETAIL_TOPICS[k])}</div>
+      <select aria-label="Duración: ${escHtml(DETAIL_TOPICS[k])}" onchange="setTopicHours(${i},${k},this)">${hoursOptionsHTML(activityTopics[a][k])}</select>
+      <button type="button" class="tt-x" aria-label="Quitar tema" onclick="removeTopic(${i},${k})">✕</button></div>`).join('') +
+    `<div class="tt-total">Total ${escHtml(a)}: <strong>${total>0?fmtDur(total):'—'}</strong></div>`;
+}
+function actHeadRight(i){
+  const a = selectedActivities[i], multi = selectedActivities.length > 1;
+  if (topicKeys(a).length) { const t = hoursFor(a); return `<div class="tt-total">${t>0?fmtDur(t):'—'} <span style="opacity:.7">(suma de temas)</span></div>`; }
+  return multi ? `<select aria-label="Duración de ${escHtml(a)}" style="max-width:170px" onchange="setActivityHours(${i},this.value)">${hoursOptionsHTML(activityHours[a]||'')}</select>` : '';
+}
+function refreshTopicUI(i){
+  const a = selectedActivities[i]; if (a === undefined) return;
+  const tt = document.getElementById('tt-'+i); if (tt) tt.innerHTML = topicTimesHtml(i);
+  const ah = document.getElementById('ah-'+i); if (ah) ah.innerHTML = actHeadRight(i);
+  const btn = document.querySelector(`.topic-toggle[data-i="${i}"]`); if (btn) btn.innerHTML = topicToggleLabel(a, topicOpen === a);
+  updateHoursTotal(); updateSummary();
 }
 function toggleTopic(i, t, el){
   const a = selectedActivities[i];
   if (a === undefined) return;
-  const arr = activityTopics[a] || (activityTopics[a] = []);
-  const k = arr.indexOf(t);
-  if (k >= 0) arr.splice(k,1); else arr.push(t);
+  const m = activityTopics[a] || (activityTopics[a] = {});
+  const on = (t in m);
+  if (on) delete m[t]; else m[t] = '';
   // se actualiza en el sitio (sin redibujar) para no perder el foco del teclado
-  if (el) { el.classList.toggle('selected', k < 0); el.setAttribute('aria-pressed', String(k < 0)); }
-  const btn = document.querySelector(`.topic-toggle[data-i="${i}"]`); if (btn) btn.innerHTML = topicToggleLabel(a, true);
+  if (el) { el.classList.toggle('selected', !on); el.setAttribute('aria-pressed', String(!on)); }
+  refreshTopicUI(i);
+}
+function removeTopic(i, k){
+  const a = selectedActivities[i]; if (a === undefined) return;
+  delete (activityTopics[a]||{})[k];
+  const chip = document.querySelector(`.act-card:nth-of-type(${i+1}) .topic-chip[data-k="${k}"]`) || document.querySelectorAll('.act-card')[i]?.querySelector(`.topic-chip[data-k="${k}"]`);
+  if (chip) { chip.classList.remove('selected'); chip.setAttribute('aria-pressed','false'); }
+  refreshTopicUI(i);
+}
+function setTopicHours(i, k, sel){
+  const a = selectedActivities[i]; if (a === undefined) return;
+  activityTopics[a][k] = sel.value;
+  const row = sel.closest('.tt-row'); if (row) row.classList.remove('tt-missing');
+  const tot = document.querySelector(`#tt-${i} .tt-total`); if (tot) tot.innerHTML = `Total ${escHtml(a)}: <strong>${hoursFor(a)>0?fmtDur(hoursFor(a)):'—'}</strong>`;
+  const ah = document.getElementById('ah-'+i); if (ah) ah.innerHTML = actHeadRight(i);
+  updateHoursTotal(); updateSummary();
 }
 function toggleTopicPanel(i){
   const a = selectedActivities[i];
@@ -1782,17 +1855,19 @@ function toggleTopicPanel(i){
   renderActivityDetail();
 }
 function updateHoursTotal(){
-  const multi = selectedActivities.length > 1;
+  const n = selectedActivities.length;
+  const derivedSingle = n === 1 && topicKeys(selectedActivities[0]).length > 0;
+  const showTotal = n > 1 || derivedSingle;
   const sel = document.getElementById('f-hours');
   const tot = document.getElementById('hours-total');
   const chips = document.getElementById('hour-chips');
   if (!sel || !tot) return;
-  sel.style.display = multi ? 'none' : '';
-  if (chips) chips.style.display = multi ? 'none' : '';
-  tot.style.display = multi ? 'block' : 'none';
-  if (multi) {
-    const total = selectedActivities.reduce((sum,a)=>sum+(parseFloat(activityHours[a])||0),0);
-    tot.textContent = total>0 ? `Total del día: ${fmtDur(total)}` : 'Se suma de cada actividad';
+  sel.style.display = showTotal ? 'none' : '';
+  if (chips) chips.style.display = showTotal ? 'none' : '';
+  tot.style.display = showTotal ? 'block' : 'none';
+  if (showTotal) {
+    const total = selectedActivities.reduce((sum,a)=>sum+hoursFor(a),0);
+    tot.textContent = total>0 ? (derivedSingle ? `Total: ${fmtDur(total)} (suma de los temas)` : `Total del día: ${fmtDur(total)}`) : (derivedSingle ? 'Pon el tiempo de cada tema' : 'Se suma de cada actividad');
   }
 }
 function renderActivityDetail(){
@@ -1803,18 +1878,14 @@ function renderActivityDetail(){
   box.innerHTML = selectedActivities.map((a,i)=>{
     const hasTopics = DETAIL_ACTIVITIES.includes(a);
     if (!multi && !hasTopics) return '';            // una sola actividad sin temas: no hace falta tarjeta
-    const picked = activityTopics[a] || [];
+    const picked = topicKeys(a);
     const open = hasTopics && topicOpen === a;
     const topicsHtml = !hasTopics ? '' : `
       <button type="button" class="topic-toggle" data-i="${i}" aria-expanded="${open}" onclick="toggleTopicPanel(${i})">${topicToggleLabel(a, open)}</button>
-      ${open
-        ? `<div class="topic-grid">${DETAIL_TOPICS.map((t,k)=>`<div class="topic-chip${picked.includes(k)?' selected':''}" role="button" tabindex="0" aria-pressed="${picked.includes(k)}" onclick="toggleTopic(${i},${k},this)">${escHtml(t)}</div>`).join('')}</div>`
-        : (picked.length ? `<div class="topic-summary">${picked.map(k=>escHtml(DETAIL_TOPICS[k])).join(' · ')}</div>` : '')}`;
+      ${open ? `<div class="topic-grid">${DETAIL_TOPICS.map((t,k)=>`<div class="topic-chip${picked.includes(k)?' selected':''}" data-k="${k}" role="button" tabindex="0" aria-pressed="${picked.includes(k)}" onclick="toggleTopic(${i},${k},this)">${escHtml(t)}</div>`).join('')}</div>` : ''}
+      <div class="topic-times" id="tt-${i}">${topicTimesHtml(i)}</div>`;
     return `<div class="act-card">
-      <div class="act-head">
-        <div class="act-name">${escHtml(a)}</div>
-        ${multi ? `<select aria-label="Duración de ${escHtml(a)}" style="max-width:170px" onchange="setActivityHours(${i},this.value)">${hoursOptionsHTML(activityHours[a]||'')}</select>` : ''}
-      </div>${topicsHtml}
+      <div class="act-head"><div class="act-name">${escHtml(a)}</div><div id="ah-${i}">${actHeadRight(i)}</div></div>${topicsHtml}
     </div>`;
   }).join('');
   updateSummary();
@@ -1825,9 +1896,9 @@ function updateSummary(){
   const c = document.getElementById('f-consultant').value, cl = document.getElementById('f-client').value;
   const n = selectedActivities.length;
   if (!c || !cl || !n) { bar.style.display = 'none'; return; }
-  const hrsOf = a => parseFloat(n===1 ? document.getElementById('f-hours').value : activityHours[a]) || 0;
-  const parts = selectedActivities.map(a => `${escHtml(a)} <span style="color:var(--gold)">(${hrsOf(a) ? fmtDur(hrsOf(a)) : 'falta duración'})</span>`);
-  const total = selectedActivities.reduce((sum,a)=>sum+hrsOf(a),0);
+  const parts = selectedActivities.map(a => { const hv = hoursFor(a), k = topicKeys(a).length;
+    return `${escHtml(a)} <span style="color:var(--gold)">(${hv ? fmtDur(hv) : 'falta duración'}${k?` · ${k} tema${k>1?'s':''}`:''})</span>`; });
+  const total = selectedActivities.reduce((sum,a)=>sum+hoursFor(a),0);
   const date = document.getElementById('f-date').value;
   const when = date === todayStr() ? 'hoy' : date;
   bar.innerHTML = `<strong>Vas a registrar:</strong> ${escHtml(c)} · ${escHtml(cl)} · ${parts.join(' + ')}${n>1 && total>0 ? ` · <strong>Total ${fmtDur(total)}</strong>` : ''} · ${escHtml(when)}`;
